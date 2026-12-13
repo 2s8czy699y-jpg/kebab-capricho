@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kebab Capricho · Pizzería Halal en Palma</title>
+<meta name="description" content="Kebab, durum y pizza halal en Carrer d'Indalecio Prieto 17, Palma.">
+<style>
+:root{--r:#c8101a;--d:#8e0910;--c:#fff8ee;--y:#ffc928;--t:#1d1412}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--c);color:var(--t);padding-bottom:90px;line-height:1.4}
+header{background:radial-gradient(circle at 50% 0,#ec2630,var(--d));color:#fff;text-align:center;padding:44px 18px 34px}
+.h{display:inline-block;border:2px solid #fff;border-radius:99px;padding:3px 14px;font-weight:700;font-size:13px}
+h1{font-family:Georgia,serif;font-size:clamp(42px,13vw,84px);line-height:.95;margin:16px 0 10px;text-transform:uppercase}
+header a{display:inline-block;margin-top:18px;background:var(--y);color:var(--t);padding:13px 26px;border-radius:99px;font-weight:800;text-decoration:none}
+nav{position:sticky;top:0;z-index:5;background:var(--t);display:flex;gap:6px;overflow-x:auto;padding:10px}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:99px;background:#3a2b28;font-weight:600;font-size:14px}
+main{max-width:760px;margin:auto;padding:0 14px}
+section{padding-top:64px;margin-top:-30px}
+h2{font-family:Georgia,serif;color:var(--r);font-size:28px;margin:12px 0}
+.it{background:#fff;border-radius:14px;padding:12px;margin-bottom:9px;box-shadow:0 2px 8px #0000000f;display:flex;gap:12px;align-items:center}
+.it img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.tx{flex:1;min-width:0}
+.it b{display:block}
+.it small{color:#6d5b57;display:block}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;background:var(--r);color:#fff;font-weight:700;padding:8px 14px;white-space:nowrap}
+.pz{display:block}
+.sz{display:flex;gap:6px;margin-top:9px}
+.sz button{flex:1;font-size:14px;padding:8px 4px}
+.note{text-align:center;color:#6d5b57;font-size:13px;margin-top:18px}
+#bar{position:fixed;left:10px;right:10px;bottom:10px;max-width:740px;margin:auto;background:var(--t);color:#fff;border-radius:18px;padding:12px 16px;z-index:9;display:none}
+#bar .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#list{display:none;max-height:45vh;overflow:auto;margin-bottom:10px}
+#list div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff22}
+#list button{padding:2px 11px}
+footer{text-align:center;padding:40px 16px;background:var(--d);color:#fff;margin-top:40px}
+footer a{color:var(--y);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<span class="h">حلال · HALAL</span>
+<h1>Kebab<br>Capricho</h1>
+<p>Kebab · Durum · Pizza · Hamburguesa<br>Carrer d'Indalecio Prieto 17, Palma</p>
+<a href="#menus">Ver la carta</a>
+</header>
+<nav><a href="#menus">Menús</a><a href="#kebab">Kebab y Durum</a><a href="#otros">Platos y más</a><a href="#pizzas">Pizzas</a><a href="#donde">Dónde estamos</a></nav>
+<main>
+<section id="menus"><h2>Menús</h2></section>
+<section id="kebab"><h2>Kebab y Durum</h2></section>
+<section id="otros"><h2>Platos y más</h2></section>
+<section id="pizzas"><h2>Pizzas frescas</h2></section>
+<p class="note">Imágenes orientativas.</p>
+</main>
+<footer id="donde">
+<h2 style="color:#fff">Dónde estamos</h2>
+<p>Carrer d'Indalecio Prieto 17, 07008 Palma</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Kebab+Capricho+Carrer+d%27Indalecio+Prieto+17+Palma" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+</footer>
+<div id="bar">
+<div id="list"></div>
+<div class="top"><span id="sum"></span><span><button id="see">Ver pedido</button> <button id="copy">Copiar</button></span></div>
+</div>
+<script>
+const S={
+menus:[['Menú Kebab','Con patatas y lata',7.9],['Menú Durum','Con patatas y lata',8.9],['Menú Plato','Con lata',9.9],['Menú Hamburguesa','Con patatas y lata',7.8],['Menú Nuggets','Con patatas y lata',10],['Menú Alitas','Con patatas y lata',9.9],['Menú Calzone','Con patatas y lata',11.5],['Oferta Menú Pizza','Pizza, patatas y lata',7.8],['Menú Combo Max','2 pizzas de 30 cm y botella',18.5],['Menú Combo Family','1 pizza de 40 cm y botella',20.5]],
+kebab:[['Kebab','Pollo, ternera o mixto',5,'kebab'],['Kebab XL','Pollo, ternera o mixto',6,'kebab'],['Durum','Pollo, ternera o mixto',6,'durum'],['Durum XL','Pollo, ternera o mixto',7,'durum'],['Falafel Kebab','',6,'falafel-kebab'],['Falafel Durum','',7,'falafel-durum']],
+otros:[['Plato','Pollo, ternera o mixto',9,'plato'],['Plato Falafel','',8],['Hamburguesa','Pollo',4.5],['Alitas','7 unidades',7],['Nuggets','10 unidades',7],['Calzone','',8.5],['Patatas Fritas','',2],['Patatas Bravas','',3.9]]};
+const P=[['Pizza Kebab','Tomate, carne de kebab y mozzarella',8.5,11.5,17.9],['Margarita','Tomate y mozzarella',8.5,11.5,17.9],['Atún','Tomate, atún, cebolla y mozzarella',9.5,13.5,19.9],['Salami Halal','Tomate, salami halal y mozzarella',9.5,13.5,19.9],['Cuatro Quesos','Tomate, cuatro quesos y mozzarella',9.5,13.5,19.9],['Vegetal','Tomate, cebolla, pimiento verde y rojo, aceitunas negras, maíz y mozzarella',9.5,13.5,19.9],['Mediterránea','Tomate, atún, aceitunas negras, pimiento rojo y verde y mozzarella',9.5,13.5,19.9],['Gamba','Tomate, gamba y mozzarella',9.5,13.5,20.9],['Capricho','Tomate, atún, salami, pimiento rojo y verde, gamba, carne de kebab y mozzarella',10.5,14.9,22.9]];
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const cart={};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function btn(label,name,price){const b=el('button','',label);b.onclick=()=>{(cart[name]=cart[name]||{q:0,p:price}).q++;draw()};return b}
+for(const k in S)for(const [n,d,p,img] of S[k]){const r=el('div','it'),i=el('div','tx');i.append(el('b','',n),el('small','',d));if(img){const m=el('img');m.src='img/'+img+'.jpg';m.alt=n;m.loading='lazy';r.append(m)}r.append(i,btn(eur(p)+' +',n,p));document.getElementById(k).append(r)}
+P.forEach(([n,d,...pr],x)=>{const r=el('div','it pz'),s=el('div','sz');r.append(el('b','',(x+1)+'. '+n),el('small','',d));[30,33,40].forEach((cm,j)=>s.append(btn(cm+'cm · '+eur(pr[j]),(n.startsWith('Pizza')?n:'Pizza '+n)+' '+cm+'cm',pr[j])));r.append(s);document.getElementById('pizzas').append(r)});
+const $=id=>document.getElementById(id);
+function totals(){let q=0,t=0;for(const n in cart){q+=cart[n].q;t+=cart[n].q*cart[n].p}return[q,t]}
+function draw(){const[q,t]=totals();$('bar').style.display=q?'block':'none';$('sum').textContent=q+' art. · '+eur(t);$('list').textContent='';for(const n in cart){const r=el('div'),b=el('button','','−');b.onclick=()=>{if(!--cart[n].q)delete cart[n];draw()};r.append(el('span','',cart[n].q+' × '+n),b);$('list').append(r)}}
+$('see').onclick=()=>{const l=$('list');l.style.display=l.style.display==='block'?'none':'block'};
+$('copy').onclick=()=>{const text='Pedido Kebab Capricho:\n'+Object.entries(cart).map(([n,v])=>v.q+' x '+n).join('\n')+'\nTotal: '+eur(totals()[1]);navigator.clipboard.writeText(text).then(()=>{$('copy').textContent='Copiado ✓';setTimeout(()=>$('copy').textContent='Copiar',1500)},()=>alert(text))};
+</script>
+</body>
+</html>
