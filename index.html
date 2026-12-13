@@ -25,7 +25,9 @@ h2{font-family:Georgia,serif;color:var(--r);font-size:28px;margin:12px 0}
 .it b{display:block}
 .it small{color:#6d5b57;display:block}
 button{font:inherit;cursor:pointer;border:0;border-radius:99px;background:var(--r);color:#fff;font-weight:700;padding:8px 14px;white-space:nowrap}
-.pz{display:block}
+.pz{display:block;overflow:hidden}
+.pz img{float:left;margin-right:12px}
+.sz{clear:both}
 .sz{display:flex;gap:6px;margin-top:9px}
 .sz button{flex:1;font-size:14px;padding:8px 4px}
 .note{text-align:center;color:#6d5b57;font-size:13px;margin-top:18px}
@@ -63,17 +65,19 @@ footer a{color:var(--y);font-weight:700}
 <div class="top"><span id="sum"></span><span><button id="see">Ver pedido</button> <button id="copy">Copiar</button></span></div>
 </div>
 <script>
+const IMG='img/';
+function pic(slug,alt){const m=el('img');m.alt=alt;m.loading='lazy';m.onerror=()=>m.remove();m.src=IMG+slug+'.jpg';return m}
 const S={
-menus:[['Menú Kebab','Con patatas y lata',7.9],['Menú Durum','Con patatas y lata',8.9],['Menú Plato','Con lata',9.9],['Menú Hamburguesa','Con patatas y lata',7.8],['Menú Nuggets','Con patatas y lata',10],['Menú Alitas','Con patatas y lata',9.9],['Menú Calzone','Con patatas y lata',11.5],['Oferta Menú Pizza','Pizza, patatas y lata',7.8],['Menú Combo Max','2 pizzas de 30 cm y botella',18.5],['Menú Combo Family','1 pizza de 40 cm y botella',20.5]],
+menus:[['Menú Kebab','Con patatas y lata',7.9,'menu-kebab'],['Menú Durum','Con patatas y lata',8.9,'menu-durum'],['Menú Plato','Con lata',9.9,'menu-plato'],['Menú Hamburguesa','Con patatas y lata',7.8,'menu-hamburguesa'],['Menú Nuggets','Con patatas y lata',10,'menu-nuggets'],['Menú Alitas','Con patatas y lata',9.9,'menu-alitas'],['Menú Calzone','Con patatas y lata',11.5,'menu-calzone'],['Oferta Menú Pizza','Pizza, patatas y lata',7.8,'menu-pizza'],['Menú Combo Max','2 pizzas de 30 cm y botella',18.5,'combo-max'],['Menú Combo Family','1 pizza de 40 cm y botella',20.5,'combo-family']],
 kebab:[['Kebab','Pollo, ternera o mixto',5,'kebab'],['Kebab XL','Pollo, ternera o mixto',6,'kebab'],['Durum','Pollo, ternera o mixto',6,'durum'],['Durum XL','Pollo, ternera o mixto',7,'durum'],['Falafel Kebab','',6,'falafel-kebab'],['Falafel Durum','',7,'falafel-durum']],
-otros:[['Plato','Pollo, ternera o mixto',9,'plato'],['Plato Falafel','',8],['Hamburguesa','Pollo',4.5],['Alitas','7 unidades',7],['Nuggets','10 unidades',7],['Calzone','',8.5],['Patatas Fritas','',2],['Patatas Bravas','',3.9]]};
+otros:[['Plato','Pollo, ternera o mixto',9,'plato'],['Plato Falafel','',8,'plato-falafel'],['Hamburguesa','Pollo',4.5,'hamburguesa'],['Alitas','7 unidades',7,'alitas'],['Nuggets','10 unidades',7,'nuggets'],['Calzone','',8.5,'calzone'],['Patatas Fritas','',2,'patatas-fritas'],['Patatas Bravas','',3.9,'bravas']]};
 const P=[['Pizza Kebab','Tomate, carne de kebab y mozzarella',8.5,11.5,17.9],['Margarita','Tomate y mozzarella',8.5,11.5,17.9],['Atún','Tomate, atún, cebolla y mozzarella',9.5,13.5,19.9],['Salami Halal','Tomate, salami halal y mozzarella',9.5,13.5,19.9],['Cuatro Quesos','Tomate, cuatro quesos y mozzarella',9.5,13.5,19.9],['Vegetal','Tomate, cebolla, pimiento verde y rojo, aceitunas negras, maíz y mozzarella',9.5,13.5,19.9],['Mediterránea','Tomate, atún, aceitunas negras, pimiento rojo y verde y mozzarella',9.5,13.5,19.9],['Gamba','Tomate, gamba y mozzarella',9.5,13.5,20.9],['Capricho','Tomate, atún, salami, pimiento rojo y verde, gamba, carne de kebab y mozzarella',10.5,14.9,22.9]];
 const eur=n=>n.toFixed(2).replace('.',',')+' €';
 const cart={};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function btn(label,name,price){const b=el('button','',label);b.onclick=()=>{(cart[name]=cart[name]||{q:0,p:price}).q++;draw()};return b}
-for(const k in S)for(const [n,d,p,img] of S[k]){const r=el('div','it'),i=el('div','tx');i.append(el('b','',n),el('small','',d));if(img){const m=el('img');m.src='img/'+img+'.jpg';m.alt=n;m.loading='lazy';r.append(m)}r.append(i,btn(eur(p)+' +',n,p));document.getElementById(k).append(r)}
-P.forEach(([n,d,...pr],x)=>{const r=el('div','it pz'),s=el('div','sz');r.append(el('b','',(x+1)+'. '+n),el('small','',d));[30,33,40].forEach((cm,j)=>s.append(btn(cm+'cm · '+eur(pr[j]),(n.startsWith('Pizza')?n:'Pizza '+n)+' '+cm+'cm',pr[j])));r.append(s);document.getElementById('pizzas').append(r)});
+for(const k in S)for(const [n,d,p,img] of S[k]){const r=el('div','it'),i=el('div','tx');i.append(el('b','',n),el('small','',d));r.append(pic(img,n));r.append(i,btn(eur(p)+' +',n,p));document.getElementById(k).append(r)}
+P.forEach(([n,d,...pr],x)=>{const r=el('div','it pz'),s=el('div','sz');r.append(pic('pizza-'+(x+1),n),el('b','',(x+1)+'. '+n),el('small','',d));[30,33,40].forEach((cm,j)=>s.append(btn(cm+'cm · '+eur(pr[j]),(n.startsWith('Pizza')?n:'Pizza '+n)+' '+cm+'cm',pr[j])));r.append(s);document.getElementById('pizzas').append(r)});
 const $=id=>document.getElementById(id);
 function totals(){let q=0,t=0;for(const n in cart){q+=cart[n].q;t+=cart[n].q*cart[n].p}return[q,t]}
 function draw(){const[q,t]=totals();$('bar').style.display=q?'block':'none';$('sum').textContent=q+' art. · '+eur(t);$('list').textContent='';for(const n in cart){const r=el('div'),b=el('button','','−');b.onclick=()=>{if(!--cart[n].q)delete cart[n];draw()};r.append(el('span','',cart[n].q+' × '+n),b);$('list').append(r)}}
