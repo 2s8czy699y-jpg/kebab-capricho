@@ -94,14 +94,14 @@ footer a{color:var(--y);font-weight:700}
 </style>
 </head>
 <body>
-<div id="splash"><b>Kebab<br>Capricho</b></div>
+<div id="splash" class="notranslate" translate="no"><b>Kebab<br>Capricho</b></div>
 <div id="prog"></div>
 <header>
 <div id="slides"></div><div id="shade"></div>
-<button id="lang">EN</button>
+<button id="lang" class="notranslate" translate="no">EN</button>
 <div class="in">
 <span class="h">حلال · HALAL</span>
-<h1 aria-label="Kebab Capricho"><div>Kebab</div><div class="y">Capricho</div></h1>
+<h1 class="notranslate" translate="no" aria-label="Kebab Capricho"><div>Kebab</div><div class="y">Capricho</div></h1>
 <p>Kebab · Durum · Pizza<br>Carrer d'Indalecio Prieto 17, Palma</p>
 <a class="go" href="#menus" data-t="see"></a>
 </div>
@@ -109,7 +109,7 @@ footer a{color:var(--y);font-weight:700}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 <nav></nav>
 <main>
-<div id="feat"><img alt="Pizza Capricho" id="spin"><h3>Pizza Capricho</h3><p data-d="Atún, salami, pimientos, gamba y kebab|Tuna, salami, peppers, prawns and kebab"></p><a href="#pizzas" data-t="feat"></a></div>
+<div id="feat"><img alt="Pizza Capricho" id="spin"><h3 class="notranslate" translate="no">Pizza Capricho</h3><p data-d="Atún, salami, pimientos, gamba y kebab|Tuna, salami, peppers, prawns and kebab"></p><a href="#pizzas" data-t="feat"></a></div>
 <section id="menus"></section><section id="kebab"></section><section id="otros"></section><section id="pizzas"></section>
 <p class="note" data-t="note"></p>
 </main>
@@ -142,9 +142,9 @@ function btn(label,name,price,img){const b=el('button','',label);b.onclick=()=>{
 function fly(b,img){if(calm||!img.isConnected)return;const a=b.getBoundingClientRect(),f=img.cloneNode(),x=innerWidth/2-35,y=innerHeight-90;f.className='fly';f.style.cssText='left:'+x+'px;top:'+y+'px';document.body.append(f);
 const dx=a.left+a.width/2-35-x,dy=a.top-35-y;f.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx/2}px,${dy/2-110}px) scale(.9) rotate(180deg)`},{transform:'scale(.25) rotate(360deg)',opacity:.4}],{duration:750,easing:'ease-in-out'}).onfinish=()=>{f.remove();const c=$('bar');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 function grid(id){const h=el('h2');h.dataset.t=id;const g=el('div','g');$(id).append(h,g);return g}
-for(const k in S){const g=grid(k);S[k].forEach(([n,d,p,s],i)=>{const r=el('div','it'),t=el('div','tx'),m=pic(s,n);r.style.transitionDelay=(i%2)*.1+'s';t.append(el('b','',n),desc(d));r.append(m,t,btn(eur(p)+' +',n,p,m));g.append(r)})}
+for(const k in S){const g=grid(k);S[k].forEach(([n,d,p,s],i)=>{const r=el('div','it'),t=el('div','tx'),m=pic(s,n);r.style.transitionDelay=(i%2)*.1+'s';t.append(el('b','notranslate',n),desc(d));r.append(m,t,btn(eur(p)+' +',n,p,m));g.append(r)})}
 const pg=grid('pizzas');
-P.forEach(([n,d,...pr],x)=>{const r=el('div','it pz'),top=el('div','top'),t=el('div','tx'),s=el('div','sz'),m=pic('pizza-'+(x+1),n);t.append(el('b','',(x+1)+'. '+n),desc(d));top.append(m,t);[30,33,40].forEach((cm,j)=>s.append(btn(cm+'cm · '+eur(pr[j]),(n.startsWith('Pizza')?n:'Pizza '+n)+' '+cm+'cm',pr[j],m)));r.append(top,s);pg.append(r)});
+P.forEach(([n,d,...pr],x)=>{const r=el('div','it pz'),top=el('div','top'),t=el('div','tx'),s=el('div','sz'),m=pic('pizza-'+(x+1),n);t.append(el('b','notranslate',(x+1)+'. '+n),desc(d));top.append(m,t);[30,33,40].forEach((cm,j)=>s.append(btn(cm+'cm · '+eur(pr[j]),(n.startsWith('Pizza')?n:'Pizza '+n)+' '+cm+'cm',pr[j],m)));r.append(top,s);pg.append(r)});
 ['menus','kebab','otros','pizzas','donde'].forEach(k=>{const a=el('a');a.href='#'+k;a.dataset.t=k;document.querySelector('nav').append(a)});
 $('mq').textContent='★ Halal ★ Kebab ★ Durum ★ Pizza ★ Hamburguesa ★ Falafel ★ Calzone '.repeat(6);
 ['pizza-9','kebab','hamburguesa','plato','durum'].forEach((s,i)=>{const d=el('i',i?'':'on');d.style.backgroundImage=`url(${IMG}${s}.jpg)`;$('slides').append(d)});
