@@ -6,11 +6,14 @@
 <title>Kebab Capricho · Pizzería Halal en Palma</title>
 <meta name="description" content="Kebab, durum y pizza halal en Carrer d'Indalecio Prieto 17, Palma.">
 <meta name="theme-color" content="#140b09">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/latin-800.css">
 <style>
 :root{--bg:#140b09;--card:#221411;--r:#e3171f;--y:#ffc928;--c:#fff8ee;--m:#c3aca4}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--c);padding-bottom:96px;line-height:1.4}
+body{font-family:Manrope,system-ui,sans-serif;font-weight:500;background:var(--bg);color:var(--c);padding-bottom:96px;line-height:1.4}
 button{font:inherit;cursor:pointer;border:0;border-radius:99px;background:var(--r);color:#fff;font-weight:700;padding:9px 12px;transition:transform .15s}
 button:active{transform:scale(.92)}
 #lang{position:absolute;top:14px;right:14px;z-index:3;background:#0008;border:1px solid #fff5;font-size:13px}
@@ -20,10 +23,16 @@ header{position:relative;min-height:88svh;display:flex;flex-direction:column;jus
 #slides i.on{opacity:1;transform:scale(1.14)}
 #shade{background:linear-gradient(#140b0966,#140b0933 35%,var(--bg) 96%)}
 header>.in{position:relative;z-index:2}
-.in>*{animation:up .8s both}.in>:nth-child(2){animation-delay:.15s}.in>:nth-child(3){animation-delay:.3s}.in>:nth-child(4){animation-delay:.45s}
+h2.in:after{width:70px}
+header .in>*{animation:up .8s both;animation-delay:.9s}header .in>:nth-child(3){animation-delay:1.5s}header .in>:nth-child(4){animation-delay:1.65s}
+header .in>h1{animation:none}
+h1 span{display:inline-block;animation:drop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) rotate(-14deg) scale(1.4)}}
+header .in h1 span:nth-of-type(n){color:var(--c)}
+h1 .y span{color:var(--y)!important}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
 .h{display:inline-block;background:var(--y);color:#140b09;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px}
-h1{font-family:Georgia,serif;font-size:clamp(50px,15vw,104px);line-height:.92;margin:14px 0 10px;text-transform:uppercase;text-shadow:0 4px 24px #000c}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(64px,20vw,132px);line-height:1.02;margin:14px 0 10px;text-transform:uppercase;text-shadow:0 4px 24px #000c}
 header p{text-shadow:0 2px 8px #000}
 .go{display:inline-block;margin-top:18px;background:var(--r);color:#fff;padding:14px 30px;border-radius:99px;font-weight:800;text-decoration:none;box-shadow:0 8px 28px #e3171f88}
 .mq{background:var(--r);overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:800;text-transform:uppercase;font-size:14px}
@@ -34,8 +43,8 @@ nav a{color:var(--c);text-decoration:none;white-space:nowrap;padding:7px 15px;bo
 nav a.on{background:var(--r)}
 main{max-width:760px;margin:auto;padding:0 12px}
 section{scroll-margin-top:60px;padding-top:26px}
-h2{font-family:Georgia,serif;font-size:30px;margin-bottom:14px}
-h2:after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--y);margin-top:6px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin-bottom:14px}
+h2:after{content:"";display:block;transition:width .7s .2s;width:0;height:4px;border-radius:4px;background:var(--y);margin-top:6px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
 .it{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ffffff12;opacity:0;transform:translateY(34px) scale(.96);transition:opacity .6s,transform .6s}
 .it.in{opacity:1;transform:none}
@@ -67,16 +76,32 @@ footer a{color:var(--y);font-weight:700}
 #zoom{position:fixed;inset:0;z-index:30;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;font-weight:800;opacity:0;visibility:hidden;transition:.3s}
 #zoom img{width:100%;max-width:520px;border-radius:20px;transform:scale(.7);transition:transform .35s}
 #zoom.show{opacity:1;visibility:visible}#zoom.show img{transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#splash{position:fixed;inset:0;z-index:40;background:#8e0910;display:flex;align-items:center;justify-content:center;text-align:center;font:400 46px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;animation:bye .5s .8s forwards}
+#splash b{font-weight:400;animation:beat .6s infinite alternate}
+@keyframes beat{to{transform:scale(1.08)}}
+@keyframes bye{to{transform:translateY(-100%);visibility:hidden}}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--y);transform-origin:left;transform:scaleX(0);z-index:12}
+.sp{position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffb02e;box-shadow:0 0 10px 3px #ff6a00;z-index:1;opacity:0;animation:rise 5s linear infinite}
+@keyframes rise{10%{opacity:1}to{transform:translate(30px,-70vh) scale(.2);opacity:0}}
+.go{position:relative;overflow:hidden}
+.go:after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff6;transform:skewX(-20deg);animation:shine 3s 2s infinite}
+@keyframes shine{40%,to{left:130%}}
+#feat{position:relative;margin-top:22px;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#e3171f,#6d060c);display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px;box-shadow:0 16px 40px #e3171f44}
+#feat img{width:min(78%,300px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 14px 40px #000a;border:5px solid var(--y)}
+#feat h3{font:400 40px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:14px}
+#feat a{margin-top:12px;background:var(--y);color:#140b09;padding:11px 24px;border-radius:99px;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#splash,.sp{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash"><b>Kebab<br>Capricho</b></div>
+<div id="prog"></div>
 <header>
 <div id="slides"></div><div id="shade"></div>
 <button id="lang">EN</button>
 <div class="in">
 <span class="h">حلال · HALAL</span>
-<h1>Kebab<br>Capricho</h1>
+<h1 aria-label="Kebab Capricho"><div>Kebab</div><div class="y">Capricho</div></h1>
 <p>Kebab · Durum · Pizza<br>Carrer d'Indalecio Prieto 17, Palma</p>
 <a class="go" href="#menus" data-t="see"></a>
 </div>
@@ -84,6 +109,7 @@ footer a{color:var(--y);font-weight:700}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 <nav></nav>
 <main>
+<div id="feat"><img alt="Pizza Capricho" id="spin"><h3>Pizza Capricho</h3><p data-d="Atún, salami, pimientos, gamba y kebab|Tuna, salami, peppers, prawns and kebab"></p><a href="#pizzas" data-t="feat"></a></div>
 <section id="menus"></section><section id="kebab"></section><section id="otros"></section><section id="pizzas"></section>
 <p class="note" data-t="note"></p>
 </main>
@@ -96,8 +122,8 @@ footer a{color:var(--y);font-weight:700}
 <div id="zoom"><img alt=""><span></span></div>
 <script>
 const IMG='img/';
-const T={es:{see:'Ver la carta',note:'Imágenes orientativas. Toca una foto para ampliarla.',where:'Dónde estamos',maps:'Abrir en Google Maps',order:'Ver pedido',copy:'Copiar',done:'Copiado ✓',items:'art.',menus:'Menús',kebab:'Kebab y Durum',otros:'Platos y más',pizzas:'Pizzas',donde:'Dónde estamos'},
-en:{see:'See the menu',note:'Photos are for illustration. Tap a photo to enlarge it.',where:'Find us',maps:'Open in Google Maps',order:'My order',copy:'Copy',done:'Copied ✓',items:'item(s)',menus:'Meal deals',kebab:'Kebab & Durum',otros:'Plates & more',pizzas:'Pizzas',donde:'Find us'}};
+const T={es:{feat:'Desde 10,50 €',see:'Ver la carta',note:'Imágenes orientativas. Toca una foto para ampliarla.',where:'Dónde estamos',maps:'Abrir en Google Maps',order:'Ver pedido',copy:'Copiar',done:'Copiado ✓',items:'art.',menus:'Menús',kebab:'Kebab y Durum',otros:'Platos y más',pizzas:'Pizzas',donde:'Dónde estamos'},
+en:{feat:'From 10,50 €',see:'See the menu',note:'Photos are for illustration. Tap a photo to enlarge it.',where:'Find us',maps:'Open in Google Maps',order:'My order',copy:'Copy',done:'Copied ✓',items:'item(s)',menus:'Meal deals',kebab:'Kebab & Durum',otros:'Plates & more',pizzas:'Pizzas',donde:'Find us'}};
 const fl='Con patatas y lata|With fries and a can',pt='Pollo, ternera o mixto|Chicken, beef or mixed';
 const S={
 menus:[['Menú Kebab',fl,7.9,'menu-kebab'],['Menú Durum',fl,8.9,'menu-durum'],['Menú Plato','Con lata|With a can',9.9,'menu-plato'],['Menú Hamburguesa',fl,7.8,'menu-hamburguesa'],['Menú Nuggets',fl,10,'menu-nuggets'],['Menú Alitas',fl,9.9,'menu-alitas'],['Menú Calzone',fl,11.5,'menu-calzone'],['Oferta Menú Pizza','Pizza, patatas y lata|Pizza, fries and a can',7.8,'menu-pizza'],['Menú Combo Max','2 pizzas de 30 cm y botella|2 x 30 cm pizzas and a bottle',18.5,'combo-max'],['Menú Combo Family','1 pizza de 40 cm y botella|1 x 40 cm pizza and a bottle',20.5,'combo-family']],
@@ -128,11 +154,19 @@ all('.it').forEach(e=>io.observe(e));
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)all('nav a').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}),{rootMargin:'-30% 0px -65% 0px'});
 all('section,footer').forEach(e=>spy.observe(e));
 function totals(){let q=0,t=0;for(const n in cart){q+=cart[n].q;t+=cart[n].q*cart[n].p}return[q,t]}
-function draw(){const[q,t]=totals();$('bar').classList.toggle('show',q>0);$('sum').textContent=q+' '+T[L].items+' · '+eur(t);$('list').textContent='';for(const n in cart){const r=el('div'),b=el('button','','−');b.onclick=()=>{if(!--cart[n].q)delete cart[n];draw()};r.append(el('span','',cart[n].q+' × '+n),b);$('list').append(r)}}
+let shown=0,raf;
+function count(q,t){cancelAnimationFrame(raf);const a=shown,s=performance.now(),step=n=>{const x=calm?1:Math.min(Math.max((n-s)/400,0),1);shown=a+(t-a)*x;$('sum').textContent=q+' '+T[L].items+' · '+eur(shown);if(x<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function draw(){const[q,t]=totals();$('bar').classList.toggle('show',q>0);count(q,t);$('list').textContent='';for(const n in cart){const r=el('div'),b=el('button','','−');b.onclick=()=>{if(!--cart[n].q)delete cart[n];draw()};r.append(el('span','',cart[n].q+' × '+n),b);$('list').append(r)}}
 function lang(){document.documentElement.lang=L;all('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);all('[data-d]').forEach(e=>e.textContent=e.dataset.d.split('|')[L==='es'?0:1]);$('lang').textContent=L==='es'?'EN':'ES';$('see').textContent=T[L].order;$('copy').textContent=T[L].copy;draw()}
 $('lang').onclick=()=>{L=L==='es'?'en':'es';lang()};
 $('see').onclick=()=>{const l=$('list');l.style.display=l.style.display==='block'?'none':'block'};
 $('copy').onclick=()=>{const text='Pedido Kebab Capricho:\n'+Object.entries(cart).map(([n,v])=>v.q+' x '+n).join('\n')+'\nTotal: '+eur(totals()[1]);navigator.clipboard.writeText(text).then(()=>{$('copy').textContent=T[L].done;setTimeout(()=>$('copy').textContent=T[L].copy,1500)},()=>alert(text))};
+$('spin').src=IMG+'pizza-9.jpg';
+let k=0;all('h1>div').forEach(d=>{const w=d.textContent;d.textContent='';for(const c of w){const s=el('span','',c);s.style.animationDelay=(.9+k++*.06)+'s';d.append(s)}});
+for(let i=0;i<14;i++){const s=el('i','sp');s.style.cssText=`left:${(i*37)%100}%;animation-delay:${(i*.73)%5}s;animation-duration:${4+i%4}s`;document.querySelector('header').append(s)}
+const ho=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));all('h2').forEach(h=>ho.observe(h));
+function scrolled(){const m=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${m>0?scrollY/m:0})`;if(!calm)$('spin').style.transform=`rotate(${scrollY*.35}deg)`}
+addEventListener('scroll',scrolled,{passive:true});
 lang();
 </script>
 </body>
