@@ -6,8 +6,13 @@
 <title>Kebab Capricho · Pizzería Halal en Palma</title>
 <meta name="description" content="Kebab, durum y pizza halal en Carrer d'Indalecio Prieto 17, Palma.">
 <meta name="theme-color" content="#ffb81c">
-<link rel="preload" as="image" href="hd/pizza-9.webp">
-<link rel="icon" href="hd/pizza-9-s.webp">
+<meta property="og:type" content="restaurant.menu">
+<meta property="og:title" content="Kebab Capricho · Pizzería Halal en Palma">
+<meta property="og:description" content="Kebab, durum y pizza halal en Carrer d'Indalecio Prieto 17, Palma.">
+<meta property="og:locale" content="es_ES">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Kebab Capricho","servesCuisine":["Kebab","Pizza","Halal"],"address":{"@type":"PostalAddress","streetAddress":"Carrer d'Indalecio Prieto 17","postalCode":"07008","addressLocality":"Palma","addressCountry":"ES"}}</script>
+<link rel="preload" as="image" href="hd/pizza-9.webp" imagesrcset="hd/pizza-9-s.webp 640w, hd/pizza-9.webp 1400w" imagesizes="(min-width:700px) 66vw, 150vw" fetchpriority="high">
+<link rel="icon" href="hd/pizza-9-t.webp">
 <link rel="preload" as="font" type="font/woff2" href="fonts/dela.woff2" crossorigin>
 <style>
 @font-face{font-family:"Dela Gothic One";src:url(fonts/dela.woff2) format("woff2");font-display:swap}
@@ -20,6 +25,7 @@ body{font:500 16px/1.5 Manrope,system-ui,sans-serif;background:var(--dark);color
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--dark);color:var(--cream);padding:14px 20px;border-radius:14px}.skip:focus{left:8px}
 .wrap{width:min(1240px,100%);margin:auto;padding-inline:clamp(16px,4vw,40px)}
 
 /* portada */
@@ -35,6 +41,8 @@ h1 span{display:inline-block;animation:letter .7s cubic-bezier(.2,1.5,.4,1) both
 .htx p{margin-top:14px;font-weight:800;font-size:17px}
 .go{display:inline-flex;align-items:center;min-height:54px;margin-top:18px;padding:0 30px;border-radius:99px;background:var(--dark);color:var(--cream);font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s}
 .go:active{transform:scale(.95)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.cta .go{margin:0}
+.go.alt{background:none;border:2.5px solid var(--dark);color:var(--dark);padding:0 24px}
 .hp{position:absolute;z-index:1;width:min(150vw,760px);aspect-ratio:1;left:50%;margin-left:max(-75vw,-380px);top:calc(100% - min(84vw,440px));animation:rollin 1.5s cubic-bezier(.16,.9,.3,1) both}
 .hp img,.hk img{width:100%;height:100%;display:block}
 .hp:before,.hk:before{content:"";position:absolute;inset:6% -4% -8%;border-radius:50%;background:radial-gradient(closest-side,#5a1a00aa,#5a1a0055 70%,transparent)}
@@ -47,26 +55,36 @@ h1 span{display:inline-block;animation:letter .7s cubic-bezier(.2,1.5,.4,1) both
 @keyframes bob{50%{transform:translateY(-7px) rotate(-1deg)}}
 .bs{position:absolute;z-index:2;animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(18px,-34px) rotate(70deg)}}
-@media(min-width:900px){
- .htx{top:50%;transform:translateY(-50%);right:auto;width:56%}
- h1{font-size:clamp(60px,6.7vw,112px)}
- .htx p{max-width:26ch;font-size:19px}
- .hp{width:min(66vw,940px);left:auto;right:-14vw;margin:0;top:50%;translate:0 -50%}
- .hk{width:min(33vw,460px);left:auto;right:33%;margin:0;bottom:2%}
+@media(min-width:700px){
+ header{min-height:400px;height:clamp(400px,min(100svh,58vw + 70px),920px)}
+ .htx{top:calc(50% + 22px);transform:translateY(-50%);right:auto;width:52%}
+ h1{font-size:clamp(50px,6.6vw,112px)}
+ .htx p{max-width:26ch;font-size:clamp(16px,1.4vw,20px)}
+ .hp{width:min(62vw,940px);left:auto;right:-13vw;margin:0;top:50%;translate:0 -50%}
+ .hk{width:min(29vw,440px);left:auto;right:33%;margin:0;bottom:1%}
+ .b1{left:46%!important;bottom:auto!important;top:14%}
 }
+header.off *{animation-play-state:paused!important}
 
 /* navegación */
 nav{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--cream)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:9px;align-items:center}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;text-decoration:none;font-weight:800;font-size:15px;transition:background .3s,color .3s}
+nav{box-shadow:0 1px 0 #fff6e61f}
+nav .bar{display:flex;align-items:center;gap:8px}
+#nav{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:9px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);padding-right:22px}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:99px;text-decoration:none;font-weight:800;font-size:15px;transition:background .3s,color .3s}
 nav a.on{background:var(--sun);color:var(--dark)}
+#fb{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:46px;height:46px;border-radius:99px;background:var(--cream);color:var(--dark);font-weight:800;font-size:15px}
+#fb svg,.fi svg{width:21px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#fb span{display:none}
+@media(min-width:700px){nav a{padding:0 18px}#fb{padding:0 20px}#fb span{display:inline}}
 
 /* secciones */
 section{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);padding:clamp(24px,3.6vw,52px) 0 clamp(34px,4vw,60px);scroll-margin-top:60px}
-#menus{--bg:radial-gradient(circle at 60% 45%,#54230f,#1b0d09 65%);--ink:var(--cream);--btn:var(--sun);--bi:var(--dark);--disc:#fff6e6}
-#kebab{--bg:radial-gradient(circle at 60% 45%,#f0372c,#b80f17 65%);--ink:var(--cream);--btn:var(--cream);--bi:var(--red);--disc:#fff6e6}
-#otros{--bg:radial-gradient(circle at 60% 45%,#ffd663,#ffae12 65%);--ink:var(--dark);--btn:var(--red);--bi:#fff;--disc:#7a2a00}
-#pizzas{--bg:radial-gradient(circle at 60% 45%,#2f7447,#123822 65%);--ink:var(--cream);--btn:var(--sun);--bi:var(--dark);--disc:#fff6e6}
+#menus{--bg:radial-gradient(circle at 60% 45%,#54230f,#1b0d09 65%);--ink:var(--cream);--btn:var(--sun);--bi:var(--dark);--disc:#fff6e6;--pr:var(--sun)}
+#kebab{--bg:radial-gradient(circle at 60% 45%,#f0372c,#b80f17 65%);--ink:var(--cream);--btn:var(--cream);--bi:var(--red);--disc:#fff6e6;--pr:#ffd45e}
+#otros{--bg:radial-gradient(circle at 60% 45%,#ffd663,#ffae12 65%);--ink:var(--dark);--btn:var(--red);--bi:#fff;--disc:#7a2a00;--pr:#a30c13}
+#pizzas{--bg:radial-gradient(circle at 60% 45%,#2f7447,#123822 65%);--ink:var(--cream);--btn:var(--sun);--bi:var(--dark);--disc:#fff6e6;--pr:var(--sun)}
+section{contain:layout paint}
 h2{font:400 clamp(27px,5vw,60px)/1.05 var(--d)}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sh button{flex:none;min-height:44px;padding:0 17px;border-radius:99px;border:2px solid;font-weight:800;font-size:15px}
@@ -79,34 +97,35 @@ h2{font:400 clamp(27px,5vw,60px)/1.05 var(--d)}
 .dish:before{content:"";position:absolute;left:4%;right:4%;top:66%;height:36%;border-radius:50%;background:radial-gradient(closest-side,#1a0500a8,#1a050050 60%,transparent)}
 .dish span,.dish img{display:block;width:100%;height:100%;position:relative}
 .dish img{-webkit-user-drag:none}
-.dish.on span{animation:bob 5s ease-in-out infinite}
-#pizzas .info{min-height:212px}
+.live .dish.on span{animation:bob 5s ease-in-out infinite}
+#pizzas .info{min-height:200px}
 #pizzas .dish:before{left:-3%;right:-3%;top:8%;height:100%}
-.info{text-align:center;position:relative;z-index:2;min-height:172px}
+.info{text-align:center;position:relative;z-index:2;min-height:140px}
 .info h3{font:400 clamp(23px,3.1vw,42px)/1.12 var(--d)}
 .info p{margin:8px auto 0;max-width:44ch;font-size:17px}
 .info .sw{animation:sw .45s cubic-bezier(.2,.9,.3,1)}
 @keyframes sw{from{opacity:0;transform:translateX(var(--from,60px))}}
-.buy{display:flex;gap:8px;justify-content:center;margin-top:18px}
-.buy button{background:var(--btn);color:var(--bi);border-radius:20px;min-height:58px;padding:8px 16px;font-weight:800;font-size:17px;line-height:1.2;transition:transform .15s}
-.buy button:active{transform:scale(.93)}
-.buy.one button{border-radius:99px;padding:0 30px}
-.buy.three button{flex:1;max-width:150px;padding-inline:4px}
-.buy small{display:block;font-size:14px;font-weight:800}
+.pr{font:400 clamp(40px,6vw,68px)/1 var(--d);color:var(--pr);margin-top:14px}
+.sz{display:flex;justify-content:center;margin-top:16px}
+.sz div{padding:0 clamp(12px,3.6vw,22px);border-left:2px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.sz div:first-child{border:0}
+.sz dt{font-weight:800;font-size:15px}
+.sz dd{font:400 clamp(21px,5.6vw,30px)/1.15 var(--d);color:var(--pr);white-space:nowrap}
 .arr{position:absolute;z-index:60;bottom:8%;width:52px;height:52px;border-radius:50%;background:var(--btn);color:var(--bi);display:grid;place-items:center;transition:transform .15s}
 .arr:active{transform:scale(.88)}
 .arr svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .arr.l{left:14px}.arr.r{right:14px}
 .th{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:16px 4px 4px;margin-inline:calc(clamp(16px,4vw,40px)*-1);padding-inline:clamp(16px,4vw,40px);position:relative}
-.th button{flex:none;width:84px;padding:7px 4px;border-radius:18px;font-size:13px;font-weight:800;line-height:1.2;opacity:.72;transition:opacity .3s,background .3s}
-.th button.on{opacity:1;background:color-mix(in srgb,var(--disc) 20%,transparent)}
+.th button{flex:none;width:84px;padding:7px 4px;border-radius:18px;font-size:13px;font-weight:800;line-height:1.2;transition:background .3s}
+.th small{display:block;font-size:13px;font-weight:800;color:var(--pr)}
+.th button.on{background:color-mix(in srgb,var(--disc) 20%,transparent)}
 .th img{display:block;width:58px;height:58px;margin:0 auto 5px;transition:transform .6s cubic-bezier(.2,1.3,.4,1)}
 .th .on img{transform:rotate(360deg) scale(1.08)}
 @media(min-width:900px){
  .wheel{grid-template-columns:minmax(0,34fr) minmax(0,66fr);align-items:center;column-gap:20px}
  .stage{grid-column:2;grid-row:1/3;margin-inline:0 calc(clamp(16px,4vw,40px)*-1)}
  .info{grid-column:1;grid-row:1/3;text-align:left;min-height:0}
- .info p{margin-inline:0}.buy{justify-content:flex-start}
+ .info p{margin-inline:0}.sz{justify-content:flex-start}.sz div{padding:0 14px}.sz div:first-child{padding-left:0}.info .sz dd{font-size:clamp(17px,1.75vw,25px)}
  .th{grid-column:1/-1}.th button{width:104px}.th img{width:74px;height:74px}
 }
 @media(min-width:1240px){.th{justify-content:center}}
@@ -118,102 +137,98 @@ h2{font:400 clamp(27px,5vw,60px)/1.05 var(--d)}
 .card>img{width:96px;height:96px}
 .card b{font:400 19px/1.15 var(--d);display:block}
 .card p{font-size:15px;line-height:1.35}
-.card .buy{justify-content:flex-start;margin-top:8px;gap:6px}
-.card .buy button{min-height:44px;font-size:15px;border-radius:14px;padding:5px 14px}
-.card .buy.three button{padding-inline:3px}
-.card .buy small{font-size:13px}
+.card .pr{font-size:25px;margin-top:5px}
+.card .sz{justify-content:flex-start;margin-top:6px}.card .sz div{padding:0 10px}.card .sz div:first-child{padding-left:0}
+.card .sz dt{font-size:14px;line-height:1.3}.card .sz dd{font:800 17px/1.3 Manrope,system-ui,sans-serif}
+.card.hit{animation:hit 1.6s}@keyframes hit{25%{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:20px}}
 
-footer{background:var(--sun);color:var(--dark);padding:clamp(44px,6vw,80px) 0 150px}
+footer{background:var(--sun);color:var(--dark);padding:clamp(44px,6vw,80px) 0}
 footer .wrap{display:grid;gap:18px;justify-items:start}
 footer p{font-size:18px;font-weight:800}
 footer .go{margin-top:0}
-footer small{font-size:14px;max-width:60ch}
+footer small{font-size:15px;max-width:60ch}
 
-/* pedido */
-#bar{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:620px;margin:auto;background:var(--cream);color:var(--dark);border-radius:26px;padding:12px 12px 12px 20px;z-index:70;box-shadow:0 14px 44px #000a;transform:translateY(170%);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.2,.4,1),visibility .45s}
-#bar.show{transform:none;visibility:visible}
-#bar.pop{animation:pop .35s}@keyframes pop{50%{scale:1.05}}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
-#sum{font-size:18px}
-#bar .row button{min-height:46px;padding:0 17px;border-radius:99px;background:var(--red);color:#fff;font-weight:800}
-#bar .row #copy{background:var(--dark)}
-#items{display:none;max-height:46vh;overflow:auto;padding:4px 8px 10px 0}
-#bar.open #items{display:block}
-#items div{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #1b0d0922}
-#items span{flex:1;font-weight:800;font-size:15px}
-#items button{width:44px;height:44px;border-radius:50%;background:#1b0d0914;font-weight:800;font-size:20px}
-.fly{position:fixed;z-index:80;width:110px;height:110px;pointer-events:none;left:0;top:0}
+/* buscador */
+dialog{border:0;margin:0 auto;width:min(680px,100%);max-width:none;height:min(100dvh,760px);max-height:none;background:var(--cream);color:var(--dark);border-radius:0 0 28px 28px;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:drop .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+dialog::backdrop{background:#1b0d09cc}
+.fi{display:flex;gap:10px;align-items:center;padding:14px 16px}
+.fi input{flex:1;height:52px;border:2.5px solid var(--dark);border-radius:99px;padding:0 20px;font:800 17px Manrope,system-ui,sans-serif;background:#fff;color:var(--dark)}
+.fi input::-webkit-search-cancel-button{display:none}
+.fi button{flex:none;width:52px;height:52px;border-radius:50%;background:var(--dark);color:var(--cream);display:grid;place-items:center}
+#hits{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px}
+#hits h3{font:400 19px/1.2 var(--d);color:var(--red);padding:16px 0 4px}
+#hits button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;text-align:left;border-bottom:1px solid #1b0d0922;font-weight:800;font-size:16px;line-height:1.25}
+#hits img{width:48px;height:48px;flex:none}
+#hits span{flex:1}#hits b{font:400 16px var(--d);white-space:nowrap}
+#hits p{padding:26px 0;font-weight:800}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="see">Ver la carta</a>
 <header><div class="wrap">
  <div class="htop"><span class="halal">حلال · Halal</span><button id="lang" class="notranslate" translate="no">EN</button></div>
  <div class="htx">
   <h1 class="notranslate" translate="no" aria-label="Kebab Capricho"><div>Kebab</div><div>Capricho</div></h1>
   <p>Kebab, durum y pizza · Carrer d'Indalecio Prieto 17, Palma</p>
-  <a class="go" href="#menus" data-t="see">Ver la carta</a>
+  <div class="cta"><a class="go" href="#menus" data-t="see">Ver la carta</a><button class="go alt" id="hl" data-t="list">Ver lista</button></div>
  </div></div>
- <div class="hp"><img id="hp" src="hd/pizza-9.webp" alt="Pizza Capricho"></div>
- <div class="hk"><img src="hd/kebab.webp" alt="Kebab"></div>
- <img class="bs" src="hd/basil.webp" alt="" style="width:84px;left:4%;bottom:33%">
+ <div class="hp"><img id="hp" src="hd/pizza-9.webp" srcset="hd/pizza-9-s.webp 640w, hd/pizza-9.webp 1400w" sizes="(min-width:700px) 66vw, 150vw" width="1400" height="1400" fetchpriority="high" alt="Pizza Capricho"></div>
+ <div class="hk"><img src="hd/kebab.webp" srcset="hd/kebab-s.webp 640w, hd/kebab.webp 1400w" sizes="(min-width:700px) 29vw, 74vw" width="1400" height="1400" alt="Kebab"></div>
+ <img class="bs b1" src="hd/basil.webp" alt="" style="width:84px;left:4%;bottom:33%">
  <img class="bs" src="hd/basil.webp" alt="" style="width:62px;right:6%;top:39%;animation-delay:-4s;rotate:140deg">
 </header>
-<nav aria-label="Carta"><div class="wrap" id="nav"></div></nav>
+<nav aria-label="Carta"><div class="wrap bar"><div id="nav"></div><button id="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-t="find"></span></button></div></nav>
 <main id="main"></main>
 <footer id="donde"><div class="wrap">
  <h2 data-t="where"></h2>
  <p>Carrer d'Indalecio Prieto 17, 07008 Palma</p>
  <a class="go" href="https://www.google.com/maps/search/?api=1&query=Kebab+Capricho+Carrer+d%27Indalecio+Prieto+17+Palma" target="_blank" rel="noopener" data-t="maps"></a>
+ <small data-t="allergy"></small>
  <small data-t="note"></small>
 </div></footer>
-<div id="bar" role="region" aria-label="Pedido"><div id="items"></div><div class="row"><span id="sum" aria-live="polite"></span><span class="row"><button id="see"></button><button id="copy"></button></span></div></div>
+<dialog id="find"><div class="fi"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="hits"></div></dialog>
 <script>
 {
 // ---------- CARTA: cambia aquí nombres y precios ----------
 const fl='Con patatas y lata|With fries and a can',pt='Pollo, ternera o mixto|Chicken, beef or mixed';
 const S={
 menus:[['Menú Kebab',fl,7.9,'menu-kebab'],['Menú Durum',fl,8.9,'menu-durum'],['Menú Plato','Con lata|With a can',9.9,'menu-plato'],['Menú Hamburguesa',fl,7.8,'menu-hamburguesa'],['Menú Nuggets',fl,10,'menu-nuggets'],['Menú Alitas',fl,9.9,'menu-alitas'],['Menú Calzone',fl,11.5,'menu-calzone'],['Oferta Menú Pizza','Pizza, patatas y lata|Pizza, fries and a can',7.8,'menu-pizza'],['Menú Combo Max','2 pizzas de 30 cm y botella|2 x 30 cm pizzas and a bottle',18.5,'combo-max'],['Menú Combo Family','1 pizza de 40 cm y botella|1 x 40 cm pizza and a bottle',20.5,'combo-family']],
-kebab:[['Kebab',pt,5,'kebab'],['Kebab XL',pt,6,'kebab'],['Durum',pt,6,'durum'],['Durum XL',pt,7,'durum'],['Falafel Kebab','|',6,'falafel-kebab'],['Falafel Durum','|',7,'falafel-durum']],
-otros:[['Plato',pt,9,'plato'],['Plato Falafel','|',8,'plato-falafel'],['Hamburguesa','Pollo|Chicken',4.5,'hamburguesa'],['Alitas','7 unidades|7 pieces',7,'alitas'],['Nuggets','10 unidades|10 pieces',7,'nuggets'],['Calzone','|',8.5,'calzone'],['Patatas Fritas','|French fries',2,'patatas-fritas'],['Patatas Bravas','|',3.9,'bravas']],
+kebab:[['Kebab',pt,5,'kebab'],['Kebab XL',pt,6,'kebab'],['Durum',pt,6,'durum'],['Durum XL',pt,7,'durum'],['Falafel Kebab','Kebab con falafel|Kebab with falafel',6,'falafel-kebab'],['Falafel Durum','Durum con falafel|Durum with falafel',7,'falafel-durum']],
+otros:[['Plato',pt,9,'plato'],['Plato Falafel','Plato con falafel|Plate with falafel',8,'plato-falafel'],['Hamburguesa','Pollo|Chicken',4.5,'hamburguesa'],['Alitas','7 unidades|7 pieces',7,'alitas'],['Nuggets','10 unidades|10 pieces',7,'nuggets'],['Calzone','Pizza cerrada|Folded pizza',8.5,'calzone'],['Patatas Fritas','|French fries',2,'patatas-fritas'],['Patatas Bravas','Patatas con salsa brava|Potatoes with brava sauce',3.9,'bravas']],
 pizzas:[['Pizza Kebab','Tomate, carne de kebab y mozzarella|Tomato, kebab meat and mozzarella',[8.5,11.5,17.9]],['Margarita','Tomate y mozzarella|Tomato and mozzarella',[8.5,11.5,17.9]],['Atún','Tomate, atún, cebolla y mozzarella|Tomato, tuna, onion and mozzarella',[9.5,13.5,19.9]],['Salami Halal','Tomate, salami halal y mozzarella|Tomato, halal salami and mozzarella',[9.5,13.5,19.9]],['Cuatro Quesos','Tomate, cuatro quesos y mozzarella|Tomato, four cheeses and mozzarella',[9.5,13.5,19.9]],['Vegetal','Tomate, cebolla, pimiento verde y rojo, aceitunas negras, maíz y mozzarella|Tomato, onion, green and red pepper, black olives, corn and mozzarella',[9.5,13.5,19.9]],['Mediterránea','Tomate, atún, aceitunas negras, pimiento rojo y verde y mozzarella|Tomato, tuna, black olives, red and green pepper and mozzarella',[9.5,13.5,19.9]],['Gamba','Tomate, gamba y mozzarella|Tomato, prawns and mozzarella',[9.5,13.5,20.9]],['Capricho','Tomate, atún, salami, pimiento rojo y verde, gamba, carne de kebab y mozzarella|Tomato, tuna, salami, red and green pepper, prawns, kebab meat and mozzarella',[10.5,14.9,22.9]]].map((p,i)=>[...p,'pizza-'+(i+1)])};
-const T={es:{see:'Ver la carta',note:'Imágenes orientativas.',where:'Dónde estamos',maps:'Abrir en Google Maps',order:'Pedido',copy:'Copiar',done:'Copiado',items:'art.',menus:'Menús',kebab:'Kebab y Durum',otros:'Platos y más',pizzas:'Pizzas',donde:'Dónde estamos',add:'Añadir',list:'Ver lista',wheel:'Ver rueda'},
-en:{see:'See the menu',note:'Photos are for illustration.',where:'Find us',maps:'Open in Google Maps',order:'Order',copy:'Copy',done:'Copied',items:'item(s)',menus:'Meal deals',kebab:'Kebab & Durum',otros:'Plates & more',pizzas:'Pizzas',donde:'Find us',add:'Add',list:'List view',wheel:'Wheel view'}};
+const T={es:{see:'Ver la carta',note:'Imágenes orientativas.',allergy:'¿Tienes alguna alergia o intolerancia? Consulta al personal antes de pedir.',where:'Dónde estamos',maps:'Abrir en Google Maps',menus:'Menús',kebab:'Kebab y Durum',otros:'Platos y más',pizzas:'Pizzas',donde:'Dónde estamos',list:'Ver lista',wheel:'Ver rueda',find:'Buscar',ph:'Busca un plato o ingrediente',none:'No hay ningún plato con ese nombre.',from:'Desde',close:'Cerrar',prev:'Anterior',next:'Siguiente',lang:'Change to English'},
+en:{see:'See the menu',note:'Photos are for illustration.',allergy:'Any allergy or intolerance? Please ask our staff before ordering.',where:'Find us',maps:'Open in Google Maps',menus:'Meal deals',kebab:'Kebab & Durum',otros:'Plates & more',pizzas:'Pizzas',donde:'Find us',list:'List view',wheel:'Wheel view',find:'Search',ph:'Search a dish or ingredient',none:'No dish matches that search.',from:'From',close:'Close',prev:'Previous',next:'Next',lang:'Cambiar a español'}};
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],eur=n=>n.toFixed(2).replace('.',',')+' €';
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cart={},wheels=[];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wheels={};
 let L='es',listed=false;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const say=d=>d.split('|')[L==='es'?0:1];
-const pic=(s,alt)=>{const m=el('img');m.src='hd/'+s+'-s.webp';m.alt=alt;m.draggable=false;m.decoding='async';return m};
+// tamaños: -t 320 px (miniaturas), -s 640 px (rueda), sin sufijo 1400 px (plato delante)
+const pic=(s,alt,z,wait)=>{const m=el('img');m.width=m.height=z==='t'?320:640;if(wait)m.dataset.src='hd/'+s+'-'+z+'.webp';else m.src='hd/'+s+'-'+z+'.webp';m.alt=alt;m.draggable=false;m.decoding='async';return m};
 
-// botones de compra (uno, o tres tamaños en pizzas)
-function buy(k,it,img){
-  const [n,,p]=it,b=el('div','buy '+(Array.isArray(p)?'three':'one'));
-  const one=(label,sub,name,price)=>{const x=el('button');if(sub)x.append(el('small','',sub));x.append(label);x.onclick=()=>{(cart[name]=cart[name]||{q:0,p:price}).q++;draw();fly(img())};b.append(x)};
-  if(Array.isArray(p))[30,33,40].forEach((c,j)=>one(eur(p[j]),c+' cm',(n.startsWith('Pizza')?n:'Pizza '+n)+' '+c+'cm',p[j]));
-  else one(T[L].add+' · '+eur(p),'',n,p);
-  return b}
-function fly(img){
-  const pop=()=>{const c=$('bar');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
-  if(calm||!img)return pop();
-  const a=img.getBoundingClientRect(),f=img.cloneNode();f.className='fly';f.removeAttribute('style');document.body.append(f);
-  const x=a.left+a.width/2-55,y=a.top+a.height/2-55,X=innerWidth/2-55,Y=innerHeight-100;
-  f.animate([{transform:`translate(${x}px,${y}px) scale(${a.width/110})`},{transform:`translate(${(x+X)/2}px,${Math.min(y,Y)-60}px) scale(1.2) rotate(260deg)`,offset:.5},{transform:`translate(${X}px,${Y}px) scale(.25) rotate(540deg)`}],{duration:800,easing:'ease-in-out'}).onfinish=()=>{f.remove();pop()}}
+const low=it=>Array.isArray(it[2])?T[L].from+' '+eur(it[2][0]):eur(it[2]);
+// precio (uno, o tres tamaños en pizzas)
+function price(p){
+  if(!Array.isArray(p))return el('div','pr',eur(p));
+  const d=el('dl','sz');[30,33,40].forEach((c,j)=>{const x=el('div');x.append(el('dt','',c+' cm'),el('dd','',eur(p[j])));d.append(x)});return d}
 
 // ---------- rueda 3D ----------
 function Wheel(k){
   const items=S[k],n=items.length,sec=el('section'),wrap=el('div','wrap'),h=el('h2'),box=el('div','wheel'),stage=el('div','stage'),info=el('div','info'),th=el('div','th'),cards=el('div','cards');
   sec.id=k;h.dataset.t=k;stage.tabIndex=0;stage.setAttribute('role','group');info.setAttribute('aria-live','polite');
   const d1=el('i','disc'),d2=el('i','disc b');stage.append(d2,d1);
-  const dish=items.map(it=>{const d=el('div','dish'),s=el('span'),m=pic(it[3],it[0]);s.append(m);d.append(s);stage.append(d);return{d,m,hd:0}});
-  const arrow=(c,dir,p)=>{const b=el('button','arr '+c);b.setAttribute('aria-label',dir>0?'Siguiente':'Anterior');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;b.onclick=()=>go(Math.round(to)+dir);stage.append(b)};
+  const dish=items.map(it=>{const d=el('div','dish'),s=el('span'),m=pic(it[3],it[0],'s',1);s.append(m);d.append(s);stage.append(d);return{d,m,hd:0}});
+  const arrow=(c,dir,p)=>{const b=el('button','arr '+c);b.dataset.l=dir>0?'next':'prev';b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;b.onclick=()=>go(Math.round(to)+dir);stage.append(b)};
   arrow('l',-1,'M15 4l-8 8 8 8');arrow('r',1,'M9 4l8 8-8 8');
-  const tb=items.map((it,i)=>{const b=el('button');b.append(pic(it[3],''),el('span','notranslate',it[0]));b.onclick=()=>{const c=Math.round(to);let e=((i-c)%n+n)%n;if(e>n/2)e-=n;go(c+e)};th.append(b);return b});
+  const tb=items.map((it,i)=>{const b=el('button');b.append(pic(it[3],'','t',1),el('span','notranslate',it[0]),el('small'));b.onclick=()=>{const c=Math.round(to);let e=((i-c)%n+n)%n;if(e>n/2)e-=n;go(c+e)};th.append(b);return b});
   box.append(stage,info,th);const sh=el('div','sh'),vb=el('button','view');vb.onclick=view;sh.append(h,vb);wrap.append(sh,box,cards);sec.append(wrap);$('main').append(sec);
-  let pos=0,to=0,v=0,raf=0,act=-1,F=300,rx=200,ry=60,base=0,held=false;
+  let near=false,pos=0,to=0,v=0,raf=0,act=-1,F=300,rx=200,ry=60,base=0,held=false;
   function size(){
     const w=stage.clientWidth;if(!w)return;const wide=innerWidth>=900;
-    F=wide?Math.min(w*.56,500):Math.min(w*.7,400);rx=wide?w*.385:w*.44;ry=F*(wide?.3:.34);
+    F=Math.min(wide?w*.56:w*.7,wide?500:400,Math.max(220,innerHeight*.62));rx=wide?w*.385:w*.44;ry=F*(wide?.3:.34);
     base=ry*2-F*.33;const H=base+F*1.02;
     stage.style.setProperty('--h',H+'px');stage.style.setProperty('--f',F+'px');
     [[d1,1.06],[d2,1.3]].forEach(([e,s])=>{const W=rx*2*s,Q=ry*2*s;e.style.cssText=`width:${W}px;height:${Q}px;margin-left:${-W/2}px;transform:translateY(${base+F*.62-ry-Q/2}px)`});
@@ -231,13 +246,13 @@ function Wheel(k){
     const dir=act<0?1:Math.sign(to-pos)||Math.sign(v)||1;act=i;info.style.setProperty('--from',dir*70+'px');
     dish.forEach((o,j)=>o.d.classList.toggle('on',j===i));
     tb.forEach((b,j)=>b.classList.toggle('on',j===i));
-    const t=tb[i];th.scrollTo({left:t.offsetLeft-th.clientWidth/2+t.offsetWidth/2,behavior:calm?'auto':'smooth'});
+    const t=tb[i];tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));th.scrollTo({left:t.offsetLeft-th.clientWidth/2+t.offsetWidth/2,behavior:calm?'auto':'smooth'});
     text()}
   function text(){
     if(act<0)return;const it=items[act],w=el('div','sw');
-    w.append(el('h3','notranslate',it[0]),el('p','',say(it[1])||'\u00a0'),buy(k,it,()=>dish[act].m));info.replaceChildren(w)}
+    w.append(el('h3','notranslate',it[0]),el('p','',say(it[1])||'\u00a0'),price(it[2]));info.replaceChildren(w)}
   // la foto grande (1400 px) solo se carga para el plato que está delante
-  function sharp(){const o=dish[act];if(o.hd)return;dish.forEach((q,j)=>{if(q.hd&&j!==act){q.hd=0;q.m.src='hd/'+items[j][3]+'-s.webp'}});
+  function sharp(){const o=dish[act];if(o.hd||!near)return;dish.forEach((q,j)=>{if(q.hd&&j!==act){q.hd=0;q.m.src='hd/'+items[j][3]+'-s.webp'}});
     const i=act,m=new Image;m.src='hd/'+items[i][3]+'.webp';m.decode().then(()=>{if(act===i){o.m.src=m.src;o.hd=1}}).catch(()=>{})}
   let last=0;
   function tick(t){
@@ -264,27 +279,38 @@ function Wheel(k){
   stage.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(Math.round(to)+d)}});
   // al llegar a la sección, la rueda entra girando desde el lado
   const seen=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;seen.disconnect();if(!calm&&to===0&&pos===0){pos=-Math.min(5,n/2+1);v=0;run()}else sharp()},{threshold:.2});
+  // las fotos de cada sección se descargan poco antes de llegar a ella
+  const load=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;load.disconnect();near=true;box.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;delete m.dataset.src})},{rootMargin:'700px 0px'});load.observe(sec);
+  new IntersectionObserver(es=>sec.classList.toggle('live',es[0].isIntersecting)).observe(sec);
   new ResizeObserver(size).observe(stage);size();seen.observe(stage);
-  function relang(){text();cards.replaceChildren(...items.map(it=>{const c=el('div','card'),m=pic(it[3],it[0]),t=el('div');m.loading='lazy';t.append(el('b','notranslate',it[0]),el('p','',say(it[1])),buy(k,it,()=>m));c.append(m,t);return c}))}
-  return{relang}}
+  function relang(){text();tb.forEach((b,i)=>b.lastChild.textContent=low(items[i]).replace(T[L].from+' ',''));cards.replaceChildren(...items.map(it=>{const c=el('div','card'),m=el('img'),t=el('div');m.loading='lazy';m.decoding='async';m.width=m.height=320;m.alt=it[0];m.src='hd/'+it[3]+'-t.webp';t.append(el('b','notranslate',it[0]),el('p','',say(it[1])),price(it[2]));c.append(m,t);return c}))}
+  function find(i){
+    if(listed){const c=cards.children[i];c.scrollIntoView({behavior:'instant',block:'center'});c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');return}
+    sec.scrollIntoView({behavior:'instant'});const c=Math.round(to);let e=((i-c)%n+n)%n;if(e>n/2)e-=n;go(c+e)}
+  return{relang,find}}
 const views=()=>all('.view').forEach(b=>b.textContent=T[L][listed?'wheel':'list']);
-function view(e){const s=e.target.closest('section');listed=!listed;$('main').classList.toggle('list',listed);views();s.scrollIntoView({behavior:'instant'})}
-for(const k in S)wheels.push(Wheel(k));
+function view(e){const s=e.target.closest('section')||$('menus');listed=e.target.id==='hl'||!listed;$('main').classList.toggle('list',listed);views();s.scrollIntoView({behavior:'instant'})}
+$('hl').onclick=view;
+for(const k in S)wheels[k]=Wheel(k);
 
-// ---------- navegación, idioma y pedido ----------
+// ---------- navegación, idioma y buscador ----------
 ['menus','kebab','otros','pizzas','donde'].forEach(k=>{const a=el('a');a.href='#'+k;a.dataset.t=k;$('nav').append(a)});
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)all('nav a').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on){const p=$('nav');p.scrollTo({left:a.offsetLeft-p.clientWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}})}),{rootMargin:'-35% 0px -60% 0px'});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)all('nav a').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const p=$('nav');p.scrollTo({left:a.offsetLeft-p.clientWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}})}),{rootMargin:'-35% 0px -60% 0px'});
 all('section,footer').forEach(e=>spy.observe(e));
-const totals=()=>Object.values(cart).reduce((a,c)=>[a[0]+c.q,a[1]+c.q*c.p],[0,0]);
-function draw(){
-  const[q,t]=totals(),b=$('bar');b.classList.toggle('show',q>0);if(!q)b.classList.remove('open');
-  if(q)$('sum').textContent=q+' '+T[L].items+' · '+eur(t);
-  $('items').replaceChildren(...Object.keys(cart).map(n=>{const r=el('div'),m=el('button','','−'),p=el('button','','+');m.setAttribute('aria-label','Quitar '+n);p.setAttribute('aria-label','Añadir '+n);
-    m.onclick=()=>{if(!--cart[n].q)delete cart[n];draw()};p.onclick=()=>{cart[n].q++;draw()};r.append(el('span','notranslate',cart[n].q+' × '+n),m,p);return r}))}
-function lang(){document.documentElement.lang=L;all('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);$('lang').textContent=L==='es'?'EN':'ES';$('see').textContent=T[L].order;$('copy').textContent=T[L].copy;views();wheels.forEach(w=>w.relang());draw()}
+new IntersectionObserver(es=>document.querySelector('header').classList.toggle('off',!es[0].isIntersecting)).observe(document.querySelector('header'));
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function hits(){
+  const q=plain($('q').value.trim()).split(/\s+/),out=[];
+  for(const k in S){const f=S[k].map((it,i)=>[it,i]).filter(([it])=>{const t=plain(it[0]+' '+it[1]+' '+T.es[k]+' '+T.en[k]);return q.every(w=>t.includes(w))});
+    if(f.length)out.push(el('h3','',T[L][k]),...f.map(([it,i])=>{const b=el('button'),m=el('img');m.loading='lazy';m.alt='';m.width=m.height=48;m.src='hd/'+it[3]+'-t.webp';b.append(m,el('span','notranslate',it[0]),el('b','',low(it)));b.onclick=()=>{$('find').close();wheels[k].find(i)};return b}))}
+  $('hits').replaceChildren(...(out.length?out:[el('p','',T[L].none)]))}
+$('fb').onclick=()=>{$('q').value='';hits();$('find').showModal();$('hits').scrollTop=0};
+$('q').oninput=hits;$('fx').onclick=()=>$('find').close();
+$('find').onclick=e=>{if(e.target===$('find'))$('find').close()};
+function lang(){document.documentElement.lang=L;all('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);all('[data-l]').forEach(e=>e.setAttribute('aria-label',T[L][e.dataset.l]));
+  $('lang').textContent=L==='es'?'EN':'ES';$('lang').setAttribute('aria-label',T[L].lang);$('q').placeholder=T[L].ph;$('q').setAttribute('aria-label',T[L].ph);$('find').setAttribute('aria-label',T[L].find);$('fb').setAttribute('aria-label',T[L].find);$('fx').setAttribute('aria-label',T[L].close);
+  views();Object.values(wheels).forEach(w=>w.relang())}
 $('lang').onclick=()=>{L=L==='es'?'en':'es';lang()};
-$('see').onclick=()=>$('bar').classList.toggle('open');
-$('copy').onclick=()=>{const text='Pedido Kebab Capricho:\n'+Object.entries(cart).map(([n,c])=>c.q+' x '+n).join('\n')+'\nTotal: '+eur(totals()[1]);navigator.clipboard.writeText(text).then(()=>{$('copy').textContent=T[L].done;setTimeout(()=>$('copy').textContent=T[L].copy,1500)},()=>alert(text))};
 let c=0;all('h1>div').forEach(d=>{const w=d.textContent;d.textContent='';for(const x of w){const s=el('span','',x);s.style.animationDelay=.15+c++*.05+'s';d.append(s)}});
 if(!calm)addEventListener('scroll',()=>{if(scrollY<innerHeight)$('hp').style.transform=`rotate(${scrollY*.22}deg)`},{passive:true});
 lang();
